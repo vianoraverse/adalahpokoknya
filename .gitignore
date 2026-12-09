@@ -3,5 +3,5 @@ node_modules/
 data/
 *.log
 .DS_Store
-.env.example
-.env.example
+# Folder build lokal Vercel CLI
+.vercel

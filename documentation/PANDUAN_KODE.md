@@ -80,7 +80,9 @@ Rumus lengkap dan asalnya ada di laporan (Subbab 2.7 dan 3.5) dan di `CATATAN_IM
 
 | File | Isinya |
 | --- | --- |
-| `backend/index.js` | Titik mulai server. Nyambungin semua bagian. |
+| `backend/index.js` | Titik mulai server di laptop (`npm run dev`). |
+| `backend/app.js` | Nyusun aplikasi: nyambungin API, halaman, dan database. |
+| `server.js` | Titik mulai server di Vercel (folder paling luar). Isinya cuma manggil `backend/app.js`. |
 | `backend/routes/auth.js` | API daftar, masuk, keluar, ubah profil, hapus akun. |
 | `backend/routes/asesmen.js` | API daftar karier, pertanyaan, kirim jawaban, ambil hasil (termasuk ringkasan). |
 | `backend/routes/admin.js` | API khusus admin: kelola pertanyaan, ambang, aturan, templat penjelasan, akun, ringkasan. |

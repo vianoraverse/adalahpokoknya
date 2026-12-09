@@ -13,6 +13,10 @@ const isProd = process.env.NODE_ENV === 'production';
 if (isProd && !process.env.JWT_SECRET) {
   throw new Error('JWT_SECRET wajib diisi pada mode production.');
 }
+// Di Vercel, folder server hanya-baca, jadi PGlite tidak bisa dipakai: wajib basis data Neon/PostgreSQL.
+if (process.env.VERCEL && !process.env.DATABASE_URL) {
+  throw new Error('DATABASE_URL wajib diisi di Vercel (Settings > Environment Variables).');
+}
 export const config = {
   isProd,
   port: Number(process.env.PORT ?? 4000),

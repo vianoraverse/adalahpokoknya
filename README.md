@@ -28,7 +28,8 @@ sebelum dipakai sungguhan).
   Untuk memakai PostgreSQL, salin `.env.example` menjadi `.env` lalu isi `DATABASE_URL`. Tabel dan data awal
   dibuat otomatis saat server pertama kali dijalankan.
 
-Website ini dijalankan lokal di laptop masing-masing anggota (tidak di-hosting).
+Versi online di-hosting di Vercel dengan basis data Neon. Panduannya ada di
+[`documentation/DEPLOY_VERCEL.md`](documentation/DEPLOY_VERCEL.md). Untuk mengembangkan, tetap jalankan lokal.
 
 ## Pengujian
 
@@ -52,8 +53,10 @@ frontend/                   FRONTEND: yang dibuka peramban
   js/grafik.js              spider chart di halaman hasil
   js/ikon.js                ikon vector dari Lucide (lisensi ISC, tercantum di berkas)
   js/halaman/*.js           satu berkas JS untuk setiap halaman
+server.js                   titik masuk untuk Vercel (memakai backend/app.js)
 backend/                    BACKEND: Node.js + Express
-  index.js                  titik masuk server
+  index.js                  titik masuk server di laptop (`npm run dev`)
+  app.js                    menyusun aplikasi Express (API + halaman) dan menyiapkan basis data
   routes/                   auth.js, asesmen.js, admin.js (REST API, hak akses per peran)
   ringkasan.js              teks "Ringkasnya" di halaman hasil (kalimat templat)
   demo.js                   akun demo dan mahasiswa contoh untuk `npm run demo`
