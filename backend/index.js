@@ -37,3 +37,6 @@ if (process.argv.includes('--demo')) await isiDemo(db);
 app.listen(config.port, () => {
   console.log(`YourWay API berjalan di http://localhost:${config.port} (basis data: ${db.jenis})`);
 });
+app.listen(config.port, '0.0.0.0', () => {
+  console.log(`YourWay API berjalan di port ${config.port} (basis data: ${db.jenis})`);
+});
